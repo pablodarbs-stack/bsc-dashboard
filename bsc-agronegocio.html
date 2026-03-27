@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BSC Agronegócio — Painel Estratégico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & BASE ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:      #0d1208;
+  --bg2:     #121810;
+  --bg3:     #182112;
+  --border:  rgba(120,180,60,.12);
+  --border2: rgba(120,180,60,.22);
+  --green:   #7ec850;
+  --green2:  #a8e070;
+  --green3:  #4a8c28;
+  --amber:   #e8a23a;
+  --amber2:  #f5c96c;
+  --red:     #e05252;
+  --blue:    #5ba8d8;
+  --purple:  #9b7fe8;
+  --teal:    #3ecfb2;
+  --text:    #e8f0dc;
+  --text2:   #96a882;
+  --text3:   #5a6e4a;
+  --font-d:  'Fraunces', Georgia, serif;
+  --font-s:  'DM Sans', sans-serif;
+  --font-m:  'DM Mono', monospace;
+  --r:       6px;
+  --r2:      12px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-s);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--green3); border-radius: 3px; }
+
+/* ─── NOISE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+  opacity: .5;
+}
+
+/* ─── GRID LINES BG ─── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(120,180,60,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120,180,60,.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 60px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(13,18,8,.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.nav-logo {
+  font-family: var(--font-d);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--green2);
+  letter-spacing: -.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.nav-logo span {
+  font-style: italic;
+  color: var(--text2);
+  font-size: 14px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2px;
+  list-style: none;
+}
+
+.nav-links a {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--text2);
+  text-decoration: none;
+  transition: all .2s;
+  font-weight: 300;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: var(--green2);
+  background: rgba(126,200,80,.08);
+}
+
+.nav-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border2);
+  font-size: 12px;
+  color: var(--green);
+  font-family: var(--font-m);
+  font-weight: 400;
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 40px 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--green);
+  font-family: var(--font-m);
+  margin-bottom: 32px;
+  animation: fadeUp .8s ease both;
+}
+
+.hero-tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .5; transform: scale(.8); }
+}
+
+.hero h1 {
+  font-family: var(--font-d);
+  font-size: clamp(42px, 7vw, 88px);
+  font-weight: 300;
+  line-height: 1.0;
+  letter-spacing: -.04em;
+  color: var(--text);
+  max-width: 900px;
+  animation: fadeUp .9s .1s ease both;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--green2);
+}
+
+.hero h1 strong {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.hero-sub {
+  margin-top: 24px;
+  font-size: 17px;
+  color: var(--text2);
+  font-weight: 300;
+  max-width: 600px;
+  line-height: 1.6;
+  animation: fadeUp 1s .2s ease both;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 12px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeUp 1s .3s ease both;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--r2);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all .2s;
+  font-family: var(--font-s);
+}
+
+.btn-primary {
+  background: var(--green);
+  color: #0d1208;
+}
+
+.btn-primary:hover {
+  background: var(--green2);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text2);
+  border: 1px solid var(--border2);
+}
+
+.btn-outline:hover {
+  border-color: var(--green);
+  color: var(--green);
+  background: rgba(126,200,80,.06);
+}
+
+/* ─── STATS STRIP ─── */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 1s .4s ease both;
+}
+
+.stat-cell {
+  background: var(--bg2);
+  padding: 28px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.stat-cell:hover { background: var(--bg3); }
+
+.stat-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+}
+
+.stat-num {
+  font-family: var(--font-d);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text2);
+  font-weight: 300;
+}
+
+.stat-sub {
+  font-size: 11px;
+  font-family: var(--font-m);
+  margin-top: 4px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── SECTIONS ─── */
+section {
+  position: relative;
+  z-index: 1;
+}
+
+.section-header {
+  text-align: center;
+  padding: 80px 40px 48px;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-family: var(--font-m);
+  color: var(--text3);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.section-header h2 {
+  font-family: var(--font-d);
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 300;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+}
+
+.section-header h2 em {
+  font-style: italic;
+  color: var(--green2);
+}
+
+.section-header p {
+  margin-top: 16px;
+  color: var(--text2);
+  font-weight: 300;
+  max-width: 540px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ─── PERSPECTIVES SECTION ─── */
+#perspectivas {
+  padding: 0 40px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.persp-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.persp-pill {
+  padding: 10px 16px;
+  border-radius: var(--r2);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text2);
+  background: var(--bg2);
+}
+
+.persp-pill.active, .persp-pill:hover {
+  border-color: currentColor;
+  background: var(--bg3);
+}
+
+.persp-pill .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.persp-pill .kpi-count { margin-left: auto; font-family: var(--font-m); font-size: 11px; }
+
+/* KPI TABLE */
+.kpi-section {
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  overflow: hidden;
+  display: none;
+}
+
+.kpi-section.visible { display: block; animation: fadeUp .3s ease; }
+
+.kpi-section-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.kpi-section-head h3 {
+  font-family: var(--font-d);
+  font-size: 20px;
+  font-weight: 300;
+  flex: 1;
+}
+
+.kpi-section-head h3 em { font-style: italic; }
+
+.kpi-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-family: var(--font-m);
+  border: 1px solid currentColor;
+}
+
+table.kpi-tbl {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.kpi-tbl thead th {
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-family: var(--font-m);
+  color: var(--text3);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  background: rgba(0,0,0,.2);
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+}
+
+table.kpi-tbl tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background .15s;
+}
+
+table.kpi-tbl tbody tr:last-child { border-bottom: none; }
+table.kpi-tbl tbody tr:hover { background: rgba(126,200,80,.03); }
+
+table.kpi-tbl td {
+  padding: 16px;
+  vertical-align: top;
+  font-size: 13px;
+  color: var(--text2);
+}
+
+.kpi-name-cell strong {
+  display: block;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.kpi-name-cell span {
+  font-size: 12px;
+  color: var(--text3);
+  line-height: 1.4;
+}
+
+.formula-code {
+  font-family: var(--font-m);
+  font-size: 11px;
+  background: rgba(126,200,80,.07);
+  border: 1px solid rgba(126,200,80,.15);
+  padding: 4px 8px;
+  border-radius: var(--r);
+  color: var(--green);
+  line-height: 1.5;
+  display: inline-block;
+}
+
+.meta-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-family: var(--font-m);
+  font-weight: 500;
+}
+
+.freq-chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-family: var(--font-m);
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border);
+  color: var(--text3);
+}
+
+.status-ok   { color: #7ec850; }
+.status-warn { color: #e8a23a; }
+.status-bad  { color: #e05252; }
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-family: var(--font-m);
+  font-weight: 500;
+}
+
+.status-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+}
+
+/* ─── DASHBOARD SECTION ─── */
+#dashboard {
+  padding: 0 40px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.dash-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 24px;
+  background: var(--bg2);
+}
+
+.dash-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.dash-card-head h4 {
+  font-family: var(--font-d);
+  font-size: 16px;
+  font-weight: 300;
+  font-style: italic;
+}
+
+.kpi-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.kpi-row:last-child { border-bottom: none; }
+
+.kpi-row-name {
+  font-size: 12px;
+  color: var(--text2);
+  flex: 1;
+  font-weight: 300;
+}
+
+.kpi-bar {
+  width: 56px; height: 3px;
+  background: rgba(255,255,255,.06);
+  border-radius: 2px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.kpi-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width .6s ease;
+}
+
+.kpi-val {
+  font-size: 12px;
+  font-family: var(--font-m);
+  font-weight: 500;
+  min-width: 58px;
+  text-align: right;
+}
+
+/* ─── ALERTS ─── */
+#alertas {
+  padding: 0 40px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.alert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.alert-card {
+  display: flex;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: var(--r2);
+  border: 1px solid;
+}
+
+.alert-icon-wrap {
+  width: 36px; height: 36px;
+  border-radius: var(--r);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.alert-body { flex: 1; }
+.alert-title {
+  font-weight: 500;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.alert-desc {
+  font-size: 12px;
+  line-height: 1.55;
+  font-weight: 300;
+}
+
+.alert-level {
+  display: inline-block;
+  font-size: 10px;
+  font-family: var(--font-m);
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-bottom: 5px;
+  letter-spacing: .04em;
+}
+
+/* Alert variants */
+.a-red    { background: rgba(224,82,82,.07);  border-color: rgba(224,82,82,.25); color: #e8a0a0; }
+.a-amber  { background: rgba(232,162,58,.07); border-color: rgba(232,162,58,.25); color: #e8c88a; }
+.a-green  { background: rgba(126,200,80,.07); border-color: rgba(126,200,80,.2);  color: #9ed870; }
+.a-blue   { background: rgba(91,168,216,.07); border-color: rgba(91,168,216,.2);  color: #8ec8e8; }
+
+.a-red   .alert-icon-wrap { background: rgba(224,82,82,.15); }
+.a-amber .alert-icon-wrap { background: rgba(232,162,58,.15); }
+.a-green .alert-icon-wrap { background: rgba(126,200,80,.12); }
+.a-blue  .alert-icon-wrap { background: rgba(91,168,216,.12); }
+
+.a-red   .alert-level { background: rgba(224,82,82,.2); color: #e05252; }
+.a-amber .alert-level { background: rgba(232,162,58,.2); color: #e8a23a; }
+.a-green .alert-level { background: rgba(126,200,80,.15); color: #7ec850; }
+.a-blue  .alert-level { background: rgba(91,168,216,.15); color: #5ba8d8; }
+
+/* ─── AUTOMAÇÃO ─── */
+#automacao {
+  padding: 0 40px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.auto-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.auto-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 24px;
+  background: var(--bg2);
+  transition: border-color .2s;
+}
+
+.auto-card:hover { border-color: var(--border2); }
+
+.auto-card-icon {
+  width: 42px; height: 42px;
+  border-radius: var(--r2);
+  background: rgba(126,200,80,.08);
+  border: 1px solid rgba(126,200,80,.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+.auto-card h4 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.auto-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.auto-card li {
+  font-size: 12px;
+  color: var(--text2);
+  font-weight: 300;
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.auto-card li::before {
+  content: '›';
+  color: var(--green3);
+  flex-shrink: 0;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+/* ─── SISTEMAS ─── */
+#sistemas {
+  padding: 0 40px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.sys-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.sys-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 24px;
+  background: var(--bg2);
+  transition: all .2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.sys-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+
+.sys-card:nth-child(1)::before { background: var(--green); }
+.sys-card:nth-child(2)::before { background: var(--blue); }
+.sys-card:nth-child(3)::before { background: var(--amber); }
+.sys-card:nth-child(4)::before { background: var(--purple); }
+
+.sys-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+
+.sys-num {
+  font-family: var(--font-d);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 8px;
+  color: var(--text3);
+  font-style: italic;
+}
+
+.sys-card h4 {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.sys-card p {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.55;
+  font-weight: 300;
+  margin-bottom: 14px;
+}
+
+.sys-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-family: var(--font-m);
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border);
+  color: var(--text3);
+}
+
+/* ─── TIMELINE ─── */
+#implantacao {
+  padding: 0 40px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  overflow: hidden;
+}
+
+.tl-item {
+  background: var(--bg2);
+  padding: 32px 28px;
+}
+
+.tl-phase {
+  font-family: var(--font-m);
+  font-size: 11px;
+  color: var(--text3);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.tl-num {
+  font-family: var(--font-d);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--bg3);
+  line-height: 1;
+  margin-bottom: 8px;
+  -webkit-text-stroke: 1px var(--border2);
+  text-stroke: 1px var(--border2);
+  letter-spacing: -.04em;
+}
+
+.tl-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.tl-period {
+  font-size: 12px;
+  font-family: var(--font-m);
+  color: var(--green3);
+  margin-bottom: 16px;
+}
+
+.tl-item ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.tl-item li {
+  font-size: 12px;
+  color: var(--text2);
+  font-weight: 300;
+  display: flex;
+  gap: 8px;
+  line-height: 1.4;
+}
+
+.tl-item li::before {
+  content: '—';
+  color: var(--text3);
+  flex-shrink: 0;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-left {
+  font-family: var(--font-d);
+  font-size: 15px;
+  color: var(--text2);
+  font-weight: 300;
+}
+
+.footer-left strong {
+  color: var(--green2);
+  font-style: italic;
+  font-weight: 300;
+}
+
+.footer-right {
+  font-size: 12px;
+  font-family: var(--font-m);
+  color: var(--text3);
+}
+
+/* ─── SCROLL INDICATOR ─── */
+.scroll-ind {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--text3);
+  font-size: 11px;
+  font-family: var(--font-m);
+  animation: bob 2s ease-in-out infinite;
+}
+
+.scroll-ind::after {
+  content: '↓';
+  font-size: 16px;
+}
+
+@keyframes bob {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* ─── DIVIDER ─── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1100px) {
+  .auto-grid { grid-template-columns: repeat(2, 1fr); }
+  .sys-grid  { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .stats-strip { grid-template-columns: repeat(3, 1fr); }
+  .persp-grid  { grid-template-columns: repeat(3, 1fr); }
+  .dash-grid   { grid-template-columns: 1fr; }
+  .alert-grid  { grid-template-columns: 1fr; }
+  .timeline    { grid-template-columns: 1fr; }
+  #perspectivas, #dashboard, #alertas, #automacao, #sistemas, #implantacao {
+    padding: 0 20px 60px;
+  }
+  .section-header { padding: 60px 20px 36px; }
+}
+
+@media (max-width: 600px) {
+  .stats-strip { grid-template-columns: repeat(2, 1fr); }
+  .persp-grid  { grid-template-columns: repeat(2, 1fr); }
+  .auto-grid   { grid-template-columns: 1fr; }
+  .sys-grid    { grid-template-columns: 1fr; }
+  .hero h1     { font-size: 36px; }
+  footer       { padding: 24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    ⬡ AgroBSC <span>/ Sistema Estratégico</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#perspectivas" class="active">Perspectivas</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#alertas">Alertas</a></li>
+    <li><a href="#automacao">Automação</a></li>
+    <li><a href="#sistemas">Sistemas</a></li>
+    <li><a href="#implantacao">Implantação</a></li>
+  </ul>
+  <div class="nav-badge">v2025.1</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Balanced Scorecard · Agronegócio</div>
+  <h1>Gestão <em>estratégica</em><br><strong>que colhe resultados</strong></h1>
+  <p class="hero-sub">Sistema completo de KPIs para empresas de máquinas agrícolas, peças e serviços. 22 indicadores em 5 perspectivas.</p>
+  <div class="hero-ctas">
+    <a href="#perspectivas" class="btn btn-primary">Ver indicadores →</a>
+    <a href="#dashboard" class="btn btn-outline">Painel resumido</a>
+  </div>
+  <div class="scroll-ind">rolar</div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-cell" onclick="goTo('perspectivas','financeiro')">
+    <div class="stat-dot" style="background:#7ec850"></div>
+    <div class="stat-num" style="color:#7ec850">5</div>
+    <div class="stat-label">Financeiro</div>
+    <div class="stat-sub" style="color:#7ec850">4✓ 1⚠</div>
+  </div>
+  <div class="stat-cell" onclick="goTo('perspectivas','clientes')">
+    <div class="stat-dot" style="background:#5ba8d8"></div>
+    <div class="stat-num" style="color:#5ba8d8">4</div>
+    <div class="stat-label">Clientes</div>
+    <div class="stat-sub" style="color:#5ba8d8">3✓ 1⚠</div>
+  </div>
+  <div class="stat-cell" onclick="goTo('perspectivas','processos')">
+    <div class="stat-dot" style="background:#e8a23a"></div>
+    <div class="stat-num" style="color:#e8a23a">5</div>
+    <div class="stat-label">Processos</div>
+    <div class="stat-sub" style="color:#e8a23a">3✓ 2⚠</div>
+  </div>
+  <div class="stat-cell" onclick="goTo('perspectivas','aprendizado')">
+    <div class="stat-dot" style="background:#9b7fe8"></div>
+    <div class="stat-num" style="color:#9b7fe8">4</div>
+    <div class="stat-label">Aprendizado</div>
+    <div class="stat-sub" style="color:#9b7fe8">4✓</div>
+  </div>
+  <div class="stat-cell" onclick="goTo('perspectivas','inovacao')">
+    <div class="stat-dot" style="background:#3ecfb2"></div>
+    <div class="stat-num" style="color:#3ecfb2">4</div>
+    <div class="stat-label">Inovação</div>
+    <div class="stat-sub" style="color:#3ecfb2">2✓ 2⚠</div>
+  </div>
+</div>
+
+<!-- PERSPECTIVAS / KPIs -->
+<section>
+  <div class="section-header">
+    <div class="section-tag">01 — Indicadores Estratégicos</div>
+    <h2>As <em>cinco perspectivas</em><br>do seu negócio</h2>
+    <p>Clique em cada perspectiva para explorar os KPIs, fórmulas, metas e responsáveis.</p>
+  </div>
+  <div id="perspectivas">
+
+    <!-- Seletor -->
+    <div class="persp-grid">
+      <div class="persp-pill active" data-p="financeiro" onclick="showPersp('financeiro')" style="color:#7ec850">
+        <div class="dot" style="background:#7ec850"></div>
+        Financeiro
+        <span class="kpi-count">5 KPIs</span>
+      </div>
+      <div class="persp-pill" data-p="clientes" onclick="showPersp('clientes')" style="color:#5ba8d8">
+        <div class="dot" style="background:#5ba8d8"></div>
+        Clientes
+        <span class="kpi-count">4 KPIs</span>
+      </div>
+      <div class="persp-pill" data-p="processos" onclick="showPersp('processos')" style="color:#e8a23a">
+        <div class="dot" style="background:#e8a23a"></div>
+        Processos
+        <span class="kpi-count">5 KPIs</span>
+      </div>
+      <div class="persp-pill" data-p="aprendizado" onclick="showPersp('aprendizado')" style="color:#9b7fe8">
+        <div class="dot" style="background:#9b7fe8"></div>
+        Aprendizado
+        <span class="kpi-count">4 KPIs</span>
+      </div>
+      <div class="persp-pill" data-p="inovacao" onclick="showPersp('inovacao')" style="color:#3ecfb2">
+        <div class="dot" style="background:#3ecfb2"></div>
+        Inovação
+        <span class="kpi-count">4 KPIs</span>
+      </div>
+    </div>
+
+    <!-- FINANCEIRO -->
+    <div class="kpi-section visible" id="p-financeiro">
+      <div class="kpi-section-head">
+        <div style="width:10px;height:10px;border-radius:50%;background:#7ec850;flex-shrink:0"></div>
+        <h3>Perspectiva <em>Financeira</em></h3>
+        <div class="kpi-badge" style="color:#7ec850;border-color:rgba(126,200,80,.3)">5 indicadores</div>
+      </div>
+      <table class="kpi-tbl">
+        <thead>
+          <tr>
+            <th style="width:22%">Indicador</th>
+            <th style="width:24%">Fórmula de Cálculo</th>
+            <th style="width:11%">Meta</th>
+            <th style="width:11%">Frequência</th>
+            <th style="width:14%">Responsável</th>
+            <th style="width:18%">Situação Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="kpi-name-cell"><strong>Receita Bruta de Vendas</strong><span>Total faturado com máquinas, peças e serviços no período. Base de toda análise financeira.</span></td>
+            <td><span class="formula-code">Σ Notas fiscais emitidas no período</span></td>
+            <td><span class="meta-pill" style="background:rgba(126,200,80,.1);color:#7ec850;border:1px solid rgba(126,200,80,.25)">+15% a.a.</span></td>
+            <td><span class="freq-chip">Mensal</span></td>
+            <td style="color:#7ec850;font-size:12px">Dir. Comercial</td>
+            <td><div class="status-tag status-ok"><div class="status-dot" style="background:#7ec850"></div>R$ 4,2M (+18%)</div></td>
+          </tr>
+          <tr>
+            <td class="kpi-name-cell"><strong>Margem Bruta por Categoria</strong><span>Lucratividade separada por linha: máquinas, peças e serviços — identifica onde está o dinheiro.</span></td>
+            <td><span class="formula-code">(Receita − CMV) ÷ Receita × 100</span></td>
+            <td><span class="meta-pill" style="background:rgba(126,200,80,.1);color:#7ec850;border:1px solid rgba(126,200,80,.25)">≥ 32%</span></td>
+            <td><span class="freq-chip">Mensal</span></td>
+            <td style="color:#7ec850;font-size:12px">Controller</td>
+            <td><div class="status-tag status-ok"><div class="status-dot" style="background:#7ec850"></div>34,1% ✓</div></td>
+          </tr>
+          <tr>
+            <td class="kpi-name-cell"><strong>Custo de Estoque Parado</strong><span>Peças e máquinas sem movimentação há mais de 90 dias — capital preso que corrói o caixa.</span></td>
+            <td><span class="formula-code">Valor itens inativos 90d ÷ Estoque total × 100</span></td>
+            <td><span class="meta-pill" style="background:rgba(232,162,58,.1);color:#e8a23a;border:1px solid rgba(232,162,58,.3)">≤ 8%</span></td>
+            <td><span class="freq-chip">Mensal</span></td>
+            <td style="color:#7ec850;font-size:12px">Ger. Estoques</td>
+            <td><div class="status-tag status-warn"><div class="status-dot" style="background:#e8a23a"></div>11,4% ⚠</div></td>
+          </tr>
+          <tr>
+            <td class="kpi-name-cell"><strong>Inadimplência sobre Faturamento</strong><span>Percentual de clientes com atraso acima de 30 dias. Crítico na safra por grandes volumes.</span></td>
+            <td><span class="formula-code">Valor vencido >30d ÷ Faturamento × 100</span></td>
+            <td><span class="meta-pill" style="background:rgba(126,200,80,.1);color:#7ec850;border:1px solid rgba(126,200,80,.25)">≤ 3%</span></td>
+            <td><span class="freq-chip">Semanal</span></td>
+            <td style="color:#7ec850;font-size:12px">Financeiro</td>
+            <td><div class="status-tag status-ok"><div class="status-dot" style="background:#7ec850"></div>2,1% ✓</div></td>
+          </tr>
+          <tr>
+            <td class="kpi-name-cell"><strong>EBITDA Operacional</strong><span>Resultado antes de juros, impostos, depreciação e amortização. Mede a saúde do negócio.</span></td>
+            <td><span class="formula-code">Receita − Custos Oper. − Despesas</span></td>
+            <td><span class="meta-pill" style="background:rgba(126,200,80,.1);color:#7ec850;border:1px solid rgba(126,200,80,.25)">≥ 12%</span></td>
+            <td><span class="freq-chip">Trimestral</span></td>
+            <td style="color:#7ec850;font-size:12px">Diretoria</td>
+            <td><div class="status-tag status-ok"><div class="status-dot" style="background:#7ec850"></div>14,3% ✓</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CLIENTES -->
+    <div class="kpi-section" id="p-clientes">
+      <div class="kpi-section-head">
+        <div style="width:10px;height:10px;border-radius:50%;background:#5ba8d8;flex-shrink:0"></div>
+        <h3>Perspectiva de <em>Clientes</em></h3>
+        <div class="kpi-badge" style="color:#5ba8d8;border-color:rgba(91,168,216,.3)">4 indicadores</div>
+      </div>
+      <table class="kpi-tbl">
+        <thead>
+          <tr>
+            <th style="width:22%">Indicador</th>
+            <th style="width:24%">Fórmula de Cálculo</th>
+            <th style="width:11%">Meta</th>
+            <th style="width:11%">Frequência</th>
+            <th style="width:14%">Responsável</th>
+            <th style="width:18%">Situação Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="kpi-name-cell"><strong>NPS — Net Promoter Score</strong><span>Quanto o produtor rural recomendaria a empresa após compra ou serviço técnico no campo.</span></td>
+            <td><span class="formula-code">% Promotores − % Detratores</span></td>
+            <td><span class="meta-pill" style="background:rgba(91,168,216,.1);color:#5ba8d8;border:1px solid rgba(91,168,216,.25)">≥ 60 pts</span></td>
+            <td><span class="freq-chip">Trimestral</span></td>
+            <td style="color:#5ba8d8;font-size:12px">Ger. Comercial</td>
+            <td><div class="status-tag status-ok"><div class="status-dot" style="background:#7ec850"></div>67 pts ✓</div></td>
+          </tr>
+          <tr>
+            <td class="kpi-name-cell"><strong>Tempo Médio de Atendimento</strong><span>Da abertura do chamado técnico até a resolução final no campo. Crítico durante a safra.</span></td>
+            <td><span class="formula-code">Σ (Resolução − Abertura) ÷ Nº chamados</span></td>
+            <td><span class="meta-pill" style="background:rgba(91,168,216,.1);color:#5ba8d8;border:1px solid rgba(91,168,216,.25)">≤ 24h</span></td>
+            <td><span class="freq-chip">Semanal</span></td>
+            <td style="color:#5ba8d8;font-size:12px">Coord. Técnico</td>
+            <td><div class="status-tag status-warn"><div class="status-dot" style="background:#e8a23a"></div>31h ⚠ safra</div></td>
+          </tr>
+          <tr>
+            <td class="kpi-name-cell"><strong>Taxa de Recompra</strong><span>Clientes que compraram mais de uma vez nos últimos 12 meses — fidelização real no agro.</span></td>
+            <td><span class="formula-code">Clientes recorrentes ÷ Ativos × 100</span></td>
+            <td><span class="meta-pill" style="background:rgba(91,168,216,.1);color:#5ba8d8;border:1px solid rgba(91,168,216,.25)">≥ 65%</span></td>
+            <td><span class="freq-chip">Trimestral</span></td>
+            <td style="color:#5ba8d8;font-size:12px">CRM / Vendas</td>
+            <td><div class="status-tag status-ok"><div class="status-dot" style="background:#7ec850"></div>71% ✓</div></td>
+          </tr>
+          <tr>
+            <td class="kpi-name-cell"><strong>Cobertura de Área Atendida</strong><span>Raio de atendimento técnico coberto pela equipe de campo, em km². Define potencial de expansão.</span></td>
+            <td><span class="formula-code">Área de clientes ativos mapeados (km²)</span></td>
+            <td><span class="meta-pill" style="background:rgba(91,168,216,.1);color:#5ba8d8;border:1px solid rgba(91,168,216,.25)">≥ 15.000 km²</span></td>
+            <td><span class="freq-chip">Semestral</span></td>
+            <td style="color:#5ba8d8;font-size:12px">Dir. Comercial</td>
+            <td><div class="status-tag status-ok"><div class="status-dot" style="background:#7ec850"></div>18.400 km² ✓</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PROCESSOS -->
+    <div class="kpi-section" id="p-processos">
+      <div class="kpi-section-head">
+        <div style="width:10px;height:10px;border-radius:50%;background:#e8a23a;flex-shrink:0"></div>
+        <h3>Perspectiva de <em>Processos Internos</em></h3>
+        <div class="kpi-badge" style="color:#e8a23a;border-color:rgba(232,162,58,.3)">5 indicadores</div>
+      </div>
+      <table class="kpi-tbl">
+        <thead>
+          <tr>
+            <th style="width:22%">Indicador</th>
+            <th style="width:24%">Fórmula de Cálculo</th>
+            <th style="width:11%">Meta</th>
+            <th style="width:11%">Frequência</th>
+            <th style="width:14%">Responsável</th>
+            <th style="width:18%">Situação Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="kpi-name-cell"><strong>Giro de Estoque de Peças</strong><span>Velocidade com que o estoque é vendido. Peças paradas = capital imobilizado sem retorno.</span></td>
+            <td><span class="formula-code">CMV do período ÷ Estoque médio</span></td>
+            <td><span class="meta-pill" style="background:rgba(232,162,58,.1);color:#e8a23a;border:1px solid rgba(232,162,58,.3)">≥ 6x / ano</span></td>
+            <td><span class="freq-chip">Mensal</span></td>
+            <td style="color:#e8a23a;font-size:12px">Ger. Estoques</td>
+            <td><div class="status-tag status-ok"><div class="status-dot" style="background:#7ec850"></div>7,2x ✓</div></td>
+          </tr>
+          <tr>
+            <td class="kpi-name-cell"><strong>Disponibilidade de Máquinas Demo</strong><span>Máquinas de demonstração prontas para uso comercial — fundamental para fechar vendas no campo.</span></td>
+            <td><span class="formula-code">Disponíveis ÷ Total frota demo × 100</span></td>
+            <td><span class="meta-pill" style="background:rgba(232,162,58,.1);color:#e8a23a;border:1px solid rgba(232,162,58,.3)">≥ 90%</span></td>
+            <td><span class="freq-chip">Semanal</span></td>
+            <td style="color:#e8a23a;font-size:12px">Ger. Oficina</td>
+            <td><div class="status-tag status-ok"><div class="status-dot" style="background:#7ec850"></div>92% ✓</div></td>
+          </tr>
+          <tr>
+            <td class="kpi-name-cell"><strong>Cumprimento de Prazo de Entrega</strong><span>Pedidos entregues dentro do prazo acordado. Atrasos na safra geram perdas diretas ao produtor.</span></td>
+            <td><span class="formula-code">Entregas no prazo ÷ Total entregas × 100</span></td>
+            <td><span class="meta-pill" style="background:rgba(232,162,58,.1);color:#e8a23a;border:1px solid rgba(232,162,58,.3)">≥ 95%</span></td>
+            <td><span class="freq-chip">Semanal</span></td>
+            <td style="color:#e8a23a;font-size:12px">Logística</td>
+            <td><div class="status-tag status-warn"><div class="status-dot" style="background:#e8a23a"></div>87% ⚠</div></td>
+          </tr>
+          <tr>
+            <td class="kpi-name-cell"><strong>Produtividade da Oficina (H/H)</strong><span>Horas faturadas versus horas disponíveis da equipe técnica. Mede eficiência real da oficina.</span></td>
+            <td><span class="formula-code">Horas faturadas ÷ Horas disponíveis × 100</span></td>
+            <td><span class="meta-pill" style="background:rgba(232,162,58,.1);color:#e8a23a;border:1px solid rgba(232,162,58,.3)">≥ 80%</span></td>
+            <td><span class="freq-chip">Semanal</span></td>
+            <td style="color:#e8a23a;font-size:12px">Coord. Técnico</td>
+            <td><div class="status-tag status-ok"><div class="status-dot" style="background:#7ec850"></div>83% ✓</div></td>
+          </tr>
+          <tr>
+            <td class="kpi-name-cell"><strong>Retrabalho em OS Técnicas</strong><span>Ordens de serviço que retornaram ao técnico por falha na 1ª resolução. Impacto em custo e NPS.</span></td>
+            <td><span class="formula-code">OS com retrabalho ÷ Total OS × 100</span></td>
+            <td><span class="meta-pill" style="background:rgba(232,162,58,.1);color:#e8a23a;border:1px solid rgba(232,162,58,.3)">≤ 5%</span></td>
+            <td><span class="freq-chip">Mensal</span></td>
+            <td style="color:#e8a23a;font-size:12px">Coord. Técnico</td>
+            <td><div class="status-tag status-warn"><div class="status-dot" style="background:#e8a23a"></div>7,3% ⚠</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- APRENDIZADO -->
+    <div class="kpi-section" id="p-aprendizado">
+      <div class="kpi-section-head">
+        <div style="width:10px;height:10px;border-radius:50%;background:#9b7fe8;flex-shrink:0"></div>
+        <h3>Perspectiva de <em>Aprendizado e Crescimento</em></h3>
+        <div class="kpi-badge" style="color:#9b7fe8;border-color:rgba(155,127,232,.3)">4 indicadores</div>
+      </div>
+      <table class="kpi-tbl">
+        <thead>
+          <tr>
+            <th style="width:22%">Indicador</th>
+            <th style="width:24%">Fórmula de Cálculo</th>
+            <th style="width:11%">Meta</th>
+            <th style="width:11%">Frequência</th>
+            <th style="width:14%">Responsável</th>
+            <th style="width:18%">Situação Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="kpi-name-cell"><strong>Horas de Treinamento por Técnico</strong><span>Capacitação em novas linhas de máquinas, tecnologia de precisão e diagnóstico eletrônico.</span></td>
+            <td><span class="formula-code">Total horas treinamento ÷ Nº técnicos</span></td>
+            <td><span class="meta-pill" style="background:rgba(155,127,232,.1);color:#9b7fe8;border:1px solid rgba(155,127,232,.3)">≥ 40h / ano</span></td>
+            <td><span class="freq-chip">Semestral</span></td>
+            <td style="color:#9b7fe8;font-size:12px">RH / Treinamento</td>
+            <td><div class="status-tag status-ok"><div class="status-dot" style="background:#7ec850"></div>52h ✓</div></td>
+          </tr>
+          <tr>
+            <td class="kpi-name-cell"><strong>Índice de Certificação Técnica</strong><span>Técnicos com certificação vigente do fabricante (John Deere, New Holland, AGCO). Exigência para garantia.</span></td>
+            <td><span class="formula-code">Técnicos certificados ÷ Total técnicos × 100</span></td>
+            <td><span class="meta-pill" style="background:rgba(155,127,232,.1);color:#9b7fe8;border:1px solid rgba(155,127,232,.3)">≥ 85%</span></td>
+            <td><span class="freq-chip">Semestral</span></td>
+            <td style="color:#9b7fe8;font-size:12px">RH</td>
+            <td><div class="status-tag status-ok"><div class="status-dot" style="background:#7ec850"></div>88% ✓</div></td>
+          </tr>
+          <tr>
+            <td class="kpi-name-cell"><strong>Engajamento e Clima Organizacional</strong><span>Pesquisa de satisfação interna aplicada à equipe de vendas, técnicos e administrativo.</span></td>
+            <td><span class="formula-code">Pontuação média pesquisa interna (0 a 100)</span></td>
+            <td><span class="meta-pill" style="background:rgba(155,127,232,.1);color:#9b7fe8;border:1px solid rgba(155,127,232,.3)">≥ 75 pts</span></td>
+            <td><span class="freq-chip">Semestral</span></td>
+            <td style="color:#9b7fe8;font-size:12px">RH</td>
+            <td><div class="status-tag status-ok"><div class="status-dot" style="background:#7ec850"></div>79 pts ✓</div></td>
+          </tr>
+          <tr>
+            <td class="kpi-name-cell"><strong>Turnover da Equipe Técnica</strong><span>Rotatividade de técnicos especializados. Cada saída representa perda de conhecimento estratégico difícil de repor.</span></td>
+            <td><span class="formula-code">Saídas no período ÷ Quadro médio × 100</span></td>
+            <td><span class="meta-pill" style="background:rgba(155,127,232,.1);color:#9b7fe8;border:1px solid rgba(155,127,232,.3)">≤ 10% a.a.</span></td>
+            <td><span class="freq-chip">Trimestral</span></td>
+            <td style="color:#9b7fe8;font-size:12px">RH / Diretoria</td>
+            <td><div class="status-tag status-ok"><div class="status-dot" style="background:#7ec850"></div>7% ✓</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- INOVAÇÃO -->
+    <div class="kpi-section" id="p-inovacao">
+      <div class="kpi-section-head">
+        <div style="width:10px;height:10px;border-radius:50%;background:#3ecfb2;flex-shrink:0"></div>
+        <h3>Perspectiva <em>Estratégica / Inovação</em></h3>
+        <div class="kpi-badge" style="color:#3ecfb2;border-color:rgba(62,207,178,.3)">4 indicadores</div>
+      </div>
+      <table class="kpi-tbl">
+        <thead>
+          <tr>
+            <th style="width:22%">Indicador</th>
+            <th style="width:24%">Fórmula de Cálculo</th>
+            <th style="width:11%">Meta</th>
+            <th style="width:11%">Frequência</th>
+            <th style="width:14%">Responsável</th>
+            <th style="width:18%">Situação Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="kpi-name-cell"><strong>Market Share Regional</strong><span>Participação de mercado em máquinas agrícolas na região de atuação, considerando concorrentes diretos.</span></td>
+            <td><span class="formula-code">Vendas próprias ÷ Mercado estimado × 100</span></td>
+            <td><span class="meta-pill" style="background:rgba(62,207,178,.1);color:#3ecfb2;border:1px solid rgba(62,207,178,.3)">≥ 22%</span></td>
+            <td><span class="freq-chip">Semestral</span></td>
+            <td style="color:#3ecfb2;font-size:12px">Diretoria</td>
+            <td><div class="status-tag status-warn"><div class="status-dot" style="background:#e8a23a"></div>19% ⚠</div></td>
+          </tr>
+          <tr>
+            <td class="kpi-name-cell"><strong>Adoção de Tecnologia de Precisão</strong><span>Clientes que adquiriram soluções de agricultura de precisão: GPS, sensores, telemetria e sistemas embarcados.</span></td>
+            <td><span class="formula-code">Clientes com tecnologia ÷ Base ativa × 100</span></td>
+            <td><span class="meta-pill" style="background:rgba(62,207,178,.1);color:#3ecfb2;border:1px solid rgba(62,207,178,.3)">≥ 30%</span></td>
+            <td><span class="freq-chip">Trimestral</span></td>
+            <td style="color:#3ecfb2;font-size:12px">Ger. Comercial</td>
+            <td><div class="status-tag status-ok"><div class="status-dot" style="background:#7ec850"></div>34% ✓</div></td>
+          </tr>
+          <tr>
+            <td class="kpi-name-cell"><strong>Receita de Novos Produtos/Serviços</strong><span>Faturamento de linhas e serviços lançados nos últimos 24 meses. Mede capacidade de inovar com retorno.</span></td>
+            <td><span class="formula-code">Receita novos produtos ÷ Receita total × 100</span></td>
+            <td><span class="meta-pill" style="background:rgba(62,207,178,.1);color:#3ecfb2;border:1px solid rgba(62,207,178,.3)">≥ 15%</span></td>
+            <td><span class="freq-chip">Trimestral</span></td>
+            <td style="color:#3ecfb2;font-size:12px">Dir. Comercial</td>
+            <td><div class="status-tag status-ok"><div class="status-dot" style="background:#7ec850"></div>18% ✓</div></td>
+          </tr>
+          <tr>
+            <td class="kpi-name-cell"><strong>Parcerias e Contratos Estratégicos</strong><span>Acordos formalizados com cooperativas, sindicatos rurais, distribuidoras e prefeituras do agro.</span></td>
+            <td><span class="formula-code">Contratos ativos firmados no período</span></td>
+            <td><span class="meta-pill" style="background:rgba(62,207,178,.1);color:#3ecfb2;border:1px solid rgba(62,207,178,.3)">≥ 8 / ano</span></td>
+            <td><span class="freq-chip">Trimestral</span></td>
+            <td style="color:#3ecfb2;font-size:12px">Diretoria</td>
+            <td><div class="status-tag status-warn"><div class="status-dot" style="background:#e8a23a"></div>5 (jun.) ⚠</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- DASHBOARD RESUMIDO -->
+<section>
+  <div class="section-header">
+    <div class="section-tag">02 — Painel Gerencial</div>
+    <h2><em>Dashboard</em> resumido<br>de KPIs</h2>
+    <p>Visão consolidada de todos os indicadores. Verde = dentro da meta. Âmbar = atenção necessária.</p>
+  </div>
+  <div id="dashboard">
+    <div class="dash-grid">
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <div style="width:8px;height:8px;border-radius:50%;background:#7ec850"></div>
+          <h4>Financeiro</h4>
+        </div>
+        <div class="kpi-row">
+          <span class="kpi-row-name">Receita Bruta</span>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:100%;background:#7ec850"></div></div>
+          <span class="kpi-val status-ok">+18%</span>
+        </div>
+        <div class="kpi-row">
+          <span class="kpi-row-name">Margem Bruta</span>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:90%;background:#7ec850"></div></div>
+          <span class="kpi-val status-ok">34,1%</span>
+        </div>
+        <div class="kpi-row">
+          <span class="kpi-row-name">Estoque Parado</span>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:75%;background:#e8a23a"></div></div>
+          <span class="kpi-val status-warn">11,4%</span>
+        </div>
+        <div class="kpi-row">
+          <span class="kpi-row-name">Inadimplência</span>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:30%;background:#7ec850"></div></div>
+          <span class="kpi-val status-ok">2,1%</span>
+        </div>
+        <div class="kpi-row">
+          <span class="kpi-row-name">EBITDA</span>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:95%;background:#7ec850"></div></div>
+          <span class="kpi-val status-ok">14,3%</span>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <div style="width:8px;height:8px;border-radius:50%;background:#5ba8d8"></div>
+          <h4>Clientes</h4>
+        </div>
+        <div class="kpi-row">
+          <span class="kpi-row-name">NPS</span>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:90%;background:#5ba8d8"></div></div>
+          <span class="kpi-val status-ok">67 pts</span>
+        </div>
+        <div class="kpi-row">
+          <span class="kpi-row-name">TMA Técnico</span>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:55%;background:#e8a23a"></div></div>
+          <span class="kpi-val status-warn">31h</span>
+        </div>
+        <div class="kpi-row">
+          <span class="kpi-row-name">Recompra</span>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:95%;background:#5ba8d8"></div></div>
+          <span class="kpi-val status-ok">71%</span>
+        </div>
+        <div class="kpi-row">
+          <span class="kpi-row-name">Cobertura de área</span>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:100%;background:#5ba8d8"></div></div>
+          <span class="kpi-val status-ok">18,4k km²</span>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <div style="width:8px;height:8px;border-radius:50%;background:#e8a23a"></div>
+          <h4>Processos Internos</h4>
+        </div>
+        <div class="kpi-row">
+          <span class="kpi-row-name">Giro de Estoque</span>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:100%;background:#7ec850"></div></div>
+          <span class="kpi-val status-ok">7,2x</span>
+        </div>
+        <div class="kpi-row">
+          <span class="kpi-row-name">Disponib. Demo</span>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:95%;background:#7ec850"></div></div>
+          <span class="kpi-val status-ok">92%</span>
+        </div>
+        <div class="kpi-row">
+          <span class="kpi-row-name">Prazo de Entrega</span>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:60%;background:#e8a23a"></div></div>
+          <span class="kpi-val status-warn">87%</span>
+        </div>
+        <div class="kpi-row">
+          <span class="kpi-row-name">Produtiv. Oficina</span>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:88%;background:#7ec850"></div></div>
+          <span class="kpi-val status-ok">83%</span>
+        </div>
+        <div class="kpi-row">
+          <span class="kpi-row-name">Retrabalho OS</span>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:65%;background:#e8a23a"></div></div>
+          <span class="kpi-val status-warn">7,3%</span>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-card-head">
+          <div style="width:8px;height:8px;border-radius:50%;background:#9b7fe8"></div>
+          <h4>Aprendizado &amp; Inovação</h4>
+        </div>
+        <div class="kpi-row">
+          <span class="kpi-row-name">Horas Treinamento</span>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:100%;background:#9b7fe8"></div></div>
+          <span class="kpi-val status-ok">52h</span>
+        </div>
+        <div class="kpi-row">
+          <span class="kpi-row-name">Certificações</span>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:95%;background:#9b7fe8"></div></div>
+          <span class="kpi-val status-ok">88%</span>
+        </div>
+        <div class="kpi-row">
+          <span class="kpi-row-name">Turnover Técnico</span>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:30%;background:#9b7fe8"></div></div>
+          <span class="kpi-val status-ok">7%</span>
+        </div>
+        <div class="kpi-row">
+          <span class="kpi-row-name">Market Share</span>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:60%;background:#e8a23a"></div></div>
+          <span class="kpi-val status-warn">19%</span>
+        </div>
+        <div class="kpi-row">
+          <span class="kpi-row-name">Agr. de Precisão</span>
+          <div class="kpi-bar"><div class="kpi-bar-fill" style="width:100%;background:#3ecfb2"></div></div>
+          <span class="kpi-val status-ok">34%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ALERTAS -->
+<section>
+  <div class="section-header">
+    <div class="section-tag">03 — Alertas Inteligentes</div>
+    <h2>Quando e como <em>agir</em><br>em cada indicador</h2>
+    <p>Gatilhos automáticos para cada KPI fora da meta. Configure no seu ERP ou CRM.</p>
+  </div>
+  <div id="alertas">
+    <div class="alert-grid">
+      <div class="alert-card a-red">
+        <div class="alert-icon-wrap">🔴</div>
+        <div class="alert-body">
+          <div class="alert-level">AÇÃO IMEDIATA</div>
+          <div class="alert-title">Retrabalho de OS acima de 5%</div>
+          <div class="alert-desc">Alerta ao Coord. Técnico + Diretoria. Reunião de causa-raiz obrigatória na semana. Bloquear abertura de novas OS para técnico com mais de 3 retrabalhos no mês.</div>
+        </div>
+      </div>
+      <div class="alert-card a-amber">
+        <div class="alert-icon-wrap">🟡</div>
+        <div class="alert-body">
+          <div class="alert-level">MONITORAR</div>
+          <div class="alert-title">TMA de atendimento acima de 24h</div>
+          <div class="alert-desc">Na safra, acionar plantão técnico nos finais de semana. Notificar Coord. Técnico via WhatsApp. Limite de emergência na safra: 48h. Fora da safra: ação imediata.</div>
+        </div>
+      </div>
+      <div class="alert-card a-amber">
+        <div class="alert-icon-wrap">🟡</div>
+        <div class="alert-body">
+          <div class="alert-level">MONITORAR</div>
+          <div class="alert-title">Estoque parado acima de 8%</div>
+          <div class="alert-desc">Alerta semanal ao Ger. Estoques com lista de peças paradas há mais de 90 dias. Análise de desconto ou devolução ao fabricante. Bloqueio de novos pedidos do item.</div>
+        </div>
+      </div>
+      <div class="alert-card a-amber">
+        <div class="alert-icon-wrap">🟡</div>
+        <div class="alert-body">
+          <div class="alert-level">MONITORAR</div>
+          <div class="alert-title">Prazo de entrega abaixo de 90%</div>
+          <div class="alert-desc">Alerta ao Logística + Dir. Comercial com lista de pedidos em atraso. CRM dispara comunicação proativa ao cliente antes que ele reclame — inverte a narrativa.</div>
+        </div>
+      </div>
+      <div class="alert-card a-red">
+        <div class="alert-icon-wrap">🔴</div>
+        <div class="alert-body">
+          <div class="alert-level">AÇÃO IMEDIATA</div>
+          <div class="alert-title">Inadimplência acima de 3%</div>
+          <div class="alert-desc">Bloqueio automático de novas vendas a prazo no ERP. Alerta ao Financeiro + vendedor responsável. Cobrança amigável em 24h. Jurídica se atraso ultrapassar 60 dias.</div>
+        </div>
+      </div>
+      <div class="alert-card a-green">
+        <div class="alert-icon-wrap">🟢</div>
+        <div class="alert-body">
+          <div class="alert-level">OPORTUNIDADE</div>
+          <div class="alert-title">NPS acima de 70 — programa de indicação</div>
+          <div class="alert-desc">Clientes promotores (nota 9–10) recebem convite automático para o programa de indicação via WhatsApp. Bônus de R$ 500 em peças para cada indicação convertida em venda.</div>
+        </div>
+      </div>
+      <div class="alert-card a-blue">
+        <div class="alert-icon-wrap">🔵</div>
+        <div class="alert-body">
+          <div class="alert-level">PREVENTIVO</div>
+          <div class="alert-title">Certificação técnica vencendo em 60 dias</div>
+          <div class="alert-desc">Alerta automático ao RH e ao técnico. Agenda de renovação gerada pelo sistema. Técnico sem certificação não pode atender garantias — impacto financeiro direto para a revenda.</div>
+        </div>
+      </div>
+      <div class="alert-card a-blue">
+        <div class="alert-icon-wrap">🔵</div>
+        <div class="alert-body">
+          <div class="alert-level">PREVENTIVO</div>
+          <div class="alert-title">Cliente sem compra há 6 meses — risco de churn</div>
+          <div class="alert-desc">CRM aciona o vendedor com histórico do cliente e sugestão automática de oferta personalizada baseada nas peças de desgaste da máquina adquirida. Reativação proativa.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- AUTOMAÇÃO -->
+<section>
+  <div class="section-header">
+    <div class="section-tag">04 — Coleta Automática</div>
+    <h2>Como coletar os dados<br><em>sem trabalho manual</em></h2>
+    <p>Conecte seus sistemas existentes e elimine planilhas preenchidas à mão.</p>
+  </div>
+  <div id="automacao">
+    <div class="auto-grid">
+      <div class="auto-card">
+        <div class="auto-card-icon">📦</div>
+        <h4>ERP / Sistema de Gestão</h4>
+        <ul>
+          <li>Receita, margem, inadimplência e giro puxados direto do ERP (Totvs, Omie, Bling)</li>
+          <li>Relatório automático toda virada de mês, sem intervenção manual</li>
+          <li>API conecta ERP com Power BI ou Google Sheets em tempo real</li>
+          <li>Estoque parado: filtro automático por data da última movimentação</li>
+        </ul>
+      </div>
+      <div class="auto-card">
+        <div class="auto-card-icon">📱</div>
+        <h4>WhatsApp / SMS pós-serviço</h4>
+        <ul>
+          <li>Ao fechar OS no sistema, disparo automático da pesquisa de NPS</li>
+          <li>Resposta (0-10) capturada e registrada no CRM automaticamente</li>
+          <li>Ferramentas: Zenvia, Twilio ou integração nativa do CRM agrícola</li>
+          <li>NPS calculado e atualizado no dashboard sem planilha manual</li>
+        </ul>
+      </div>
+      <div class="auto-card">
+        <div class="auto-card-icon">🗺️</div>
+        <h4>GPS / Telemetria de Campo</h4>
+        <ul>
+          <li>Cobertura de área: GPS do técnico registra todas as rotas de atendimento</li>
+          <li>TMA calculado automaticamente (abertura → fechamento da OS no app)</li>
+          <li>App mobile: técnico fecha OS no campo, dados sobem em tempo real</li>
+          <li>Visualização de clientes atendidos por região no mapa</li>
+        </ul>
+      </div>
+      <div class="auto-card">
+        <div class="auto-card-icon">🤖</div>
+        <h4>Automações com Zapier / Make</h4>
+        <ul>
+          <li>Quando OS fechada → atualiza planilha → recalcula KPIs automaticamente</li>
+          <li>Quando venda confirmada → dispara NPS por WhatsApp em 24h</li>
+          <li>Toda segunda → relatório semanal por e-mail à gestão sem clique</li>
+          <li>KPI fora da meta → cria tarefa automática no gestor responsável</li>
+        </ul>
+      </div>
+      <div class="auto-card">
+        <div class="auto-card-icon">📊</div>
+        <h4>Formulários Estruturados</h4>
+        <ul>
+          <li>Google Forms por setor: cada gestor preenche KPIs do período</li>
+          <li>Prazo fixo: todo dia 5 do mês (dados fechados do mês anterior)</li>
+          <li>Dados alimentam planilha mestre automaticamente via integração</li>
+          <li>Lembrete automático por e-mail caso não preenchido até dia 3</li>
+        </ul>
+      </div>
+      <div class="auto-card">
+        <div class="auto-card-icon">🏭</div>
+        <h4>Integração com Fabricante</h4>
+        <ul>
+          <li>Dados de certificação técnica via portal do fabricante (JD, AGCO, NH)</li>
+          <li>Alertas de vencimento integrados ao RH via API do portal do fabricante</li>
+          <li>OS vinculadas ao nº de série da máquina para rastreabilidade total</li>
+          <li>Relatório de vendas mensais para cálculo automático de market share</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SISTEMAS -->
+<section>
+  <div class="section-header">
+    <div class="section-tag">05 — Ferramentas</div>
+    <h2>Qual <em>sistema</em> usar<br>para seu tamanho</h2>
+    <p>Recomendações práticas por porte de empresa. Comece simples e evolua conforme crescer.</p>
+  </div>
+  <div id="sistemas">
+    <div class="sys-grid">
+      <div class="sys-card">
+        <div class="sys-num">01</div>
+        <h4>Google Sheets + Forms</h4>
+        <p>Planilha com abas por perspectiva BSC, fórmulas automáticas e dashboard nativo. Ideal para começar.</p>
+        <div class="sys-tag">Gratuito · Até 50 func.</div>
+      </div>
+      <div class="sys-card">
+        <div class="sys-num">02</div>
+        <h4>Power BI + ERP</h4>
+        <p>Integração direta com Totvs, SAP ou sistema próprio. Relatórios automáticos com filtros por safra e região.</p>
+        <div class="sys-tag">R$ 5M+/mês · Médio porte</div>
+      </div>
+      <div class="sys-card">
+        <div class="sys-num">03</div>
+        <h4>CRM Agrícola</h4>
+        <p>Agronota, Mosaic ou similar. Gestão de clientes rurais com georreferenciamento e app mobile para o técnico.</p>
+        <div class="sys-tag">App mobile · Campo</div>
+      </div>
+      <div class="sys-card">
+        <div class="sys-num">04</div>
+        <h4>Notion / Airtable + Zapier</h4>
+        <p>Banco de KPIs centralizado com automações. Relatório semanal automático por e-mail. Implantação em 2 semanas.</p>
+        <div class="sys-tag">Custo mínimo · Rápido</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- IMPLANTAÇÃO -->
+<section>
+  <div class="section-header">
+    <div class="section-tag">06 — Roadmap</div>
+    <h2>Como <em>implantar</em><br>em 3 fases</h2>
+    <p>Plano prático para colocar o BSC funcionando sem parar a operação.</p>
+  </div>
+  <div id="implantacao">
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-phase">Fase 01</div>
+        <div class="tl-num">I</div>
+        <div class="tl-title">Fundação</div>
+        <div class="tl-period" style="color:#7ec850">Semanas 1–2</div>
+        <ul>
+          <li>Definir responsável por cada KPI</li>
+          <li>Criar planilha Google com fórmulas base</li>
+          <li>Reunião de alinhamento com gestores</li>
+          <li>Definir metas iniciais por perspectiva</li>
+          <li>Primeira coleta manual dos indicadores</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-phase">Fase 02</div>
+        <div class="tl-num">II</div>
+        <div class="tl-title">Conexão</div>
+        <div class="tl-period" style="color:#5ba8d8">Meses 1–2</div>
+        <ul>
+          <li>Conectar ERP à planilha ou Power BI</li>
+          <li>Configurar NPS automático via WhatsApp</li>
+          <li>Implantar app móvel para equipe técnica</li>
+          <li>Configurar alertas por e-mail/WhatsApp</li>
+          <li>Primeiro ciclo completo de revisão mensal</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-phase">Fase 03</div>
+        <div class="tl-num">III</div>
+        <div class="tl-title">Evolução</div>
+        <div class="tl-period" style="color:#9b7fe8">Meses 3–6</div>
+        <ul>
+          <li>Migrar para Power BI ou CRM especializado</li>
+          <li>Dashboard em tempo real para Diretoria</li>
+          <li>Reunião mensal de revisão estratégica BSC</li>
+          <li>Revisar metas com base nos primeiros dados</li>
+          <li>Treinamento de todos os gestores no sistema</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <strong>AgroBSC</strong> — Sistema Estratégico para Agronegócio · 2025
+  </div>
+  <div class="footer-right">
+    22 KPIs · 5 perspectivas · Balanced Scorecard
+  </div>
+</footer>
+
+<script>
+// NAV active link on scroll
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+function updateNav() {
+  const scrollY = window.scrollY + 80;
+  const ids = ['perspectivas','dashboard','alertas','automacao','sistemas','implantacao'];
+  let current = '';
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top + window.scrollY <= scrollY) current = id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}
+
+window.addEventListener('scroll', updateNav, { passive: true });
+
+// Show perspective
+function showPersp(id) {
+  document.querySelectorAll('.kpi-section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.persp-pill').forEach(p => p.classList.remove('active'));
+  document.getElementById('p-' + id).classList.add('visible');
+  document.querySelector('[data-p="' + id + '"]').classList.add('active');
+}
+
+// Go to section and show perspective
+function goTo(section, persp) {
+  document.getElementById(section).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (persp) setTimeout(() => showPersp(persp), 400);
+}
+</script>
+</body>
+</html>
